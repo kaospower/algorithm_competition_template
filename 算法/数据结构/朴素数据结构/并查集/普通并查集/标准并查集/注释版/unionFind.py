@@ -4,7 +4,7 @@ class UnionFind:
         self.father = list(range(n))
         # 剩余连通块(集合)个数,初始数量为n
         self.cc = n
-
+    #带路径压缩
     def find(self, i):
         if i != self.father[i]:
             self.father[i] = self.find(self.father[i])
@@ -26,9 +26,10 @@ class UnionFind:
         self.father = list(range(n))
         self.cc = n
 
-    # 撤销union操作
+    # 撤销union操作,注意这种撤销会保留路径压缩,不可盲目套用
     def separate(self, x, y):
         self.father[x], self.father[y] = x, y
         self.cc += 1
 
 #撤销操作separate的具体用法,见模版题2092(https://leetcode.cn/problems/find-all-people-with-secret/)
+#无法用separate的情况,见题目2076(https://leetcode.cn/problems/process-restricted-friend-requests/)
