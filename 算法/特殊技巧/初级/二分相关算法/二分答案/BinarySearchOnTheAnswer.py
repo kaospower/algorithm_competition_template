@@ -10,6 +10,7 @@ from collections import defaultdict, deque, Counter
 # from sortedcontainers import SortedList
 # from itertools import pairwise
 from random import randint
+from math import lcm
 
 fmax = lambda x, y: x if x > y else y
 fmin = lambda x, y: x if x < y else y
@@ -50,3 +51,12 @@ class Solution:
             else:
                 left = mid
         return right
+
+#容斥原理+二分答案法
+class Solution:
+    def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:
+        ab,ac,bc,abc=lcm(a,b),lcm(a,c),lcm(b,c),lcm(a,b,c)
+        def f(x):
+            return x//a+x//b+x//c-x//ab-x//ac-x//bc+x//abc>=n
+        mx=min(min(a,b,c)*n,2*10**9)
+        return bisect_left(range(mx),True,lo=min(a,b,c),key=f)
