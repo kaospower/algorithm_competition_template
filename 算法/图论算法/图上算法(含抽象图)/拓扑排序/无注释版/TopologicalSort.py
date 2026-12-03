@@ -13,21 +13,16 @@ from collections import defaultdict, deque
 Max = lambda x, y: x if x > y else y
 Min = lambda x, y: x if x < y else y
 
-def topo(edges, n):
-    indegree = [0] * n
-    g = [[] for _ in range(n)]
-    for x, y in edges:
-        g[x].append(y)
-        indegree[y] += 1
-    arr = [i for i, x in enumerate(indegree) if x == 0]
-    q = deque(arr)
+def topo(g, indeg, nodes):
     res = []
+    q = deque(x for x in nodes if indeg[x] == 0)
     while q:
-        cur = q.popleft()
-        res.append(cur)
-        for x in g[cur]:
-            indegree[x] -= 1
-            if indegree[x] == 0:
-                q.append(x)
-    if len(res) != n:
-        return -1
+        u = q.popleft()
+        res.append(u)
+        for v in g[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                q.append(v)
+    if len(res) < len(nodes):
+        return None
+    return res
